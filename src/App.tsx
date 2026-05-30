@@ -207,22 +207,12 @@ function App() {
   return (
     <div className="min-h-screen page-bg text-[15px] sm:text-base">
       <div className="mx-auto w-full max-w-6xl px-6 pb-16 pt-12">
-        <header className="fade-up">
-          <div className="flex flex-wrap items-start justify-between gap-6">
-            <div className="max-w-2xl">
-              <h1 className="text-xl uppercase tracking-[0.35em] text-(--accent-2)">
-                CHAT RAG
-              </h1>
-            </div>
-          </div>
-        </header>
-
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.15fr_0.85fr]">
           <section className="panel fade-up delay-2 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h2 className="text-lg font-(--font-display) text-(--ink)">
-                  Percakapan
+                  Chat
                 </h2>
                 <p className="text-sm text-(--muted)">
                   Kirim pesan dan lihat respons API secara real-time.
@@ -239,7 +229,7 @@ function App() {
               </div>
             </div>
 
-            <div className="chat-scroll mt-6 h-[380px] overflow-y-auto pr-2 sm:h-[430px]">
+            <div className="chat-scroll mt-6 h-95 overflow-y-auto pr-2 sm:h-107.5">
               <div className="space-y-4">
                 {messages.map((message) => {
                   const isUser = message.role === 'user'
@@ -281,7 +271,7 @@ function App() {
             <form onSubmit={handleSubmit} className="mt-6 space-y-3">
               <div className="rounded-2xl border border-(--border) bg-white/80 p-3 shadow-sm">
                 <textarea
-                  className="min-h-[96px] w-full resize-none bg-transparent text-sm text-(--ink) outline-none"
+                  className="min-h-24 w-full resize-none bg-transparent text-sm text-(--ink) outline-none"
                   placeholder="Tulis pesan kamu di sini..."
                   value={input}
                   onChange={(event) => setInput(event.target.value)}
