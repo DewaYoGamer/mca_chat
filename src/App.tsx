@@ -134,7 +134,7 @@ function App() {
         headers: {
           'Content-Type': 'application/json',
           ...(apiKey.trim()
-            ? { Authorization: `Bearer ${apiKey.trim()}` }
+            ? { Authorization: `Bearer ${apiKey.trim()}`, source: 'Web' }
             : {})
         },
         body: JSON.stringify({ message: trimmed }),
